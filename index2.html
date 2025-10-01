@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantine scolaire privée Tamuda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .menu-card {
+            transition: all 0.3s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .allergen-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans antialiased flex flex-col min-h-screen">
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="bg-white rounded-full shadow-md p-1 flex">
+                <button class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-medium">FR</button>
+<button class="px-3 py-1 rounded-full text-gray-500">EN</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="text-2xl font-bold text-primary-700 flex items-center">
+                    <i data-feather="package" class="mr-2"></i>
+                    Panier de Midi
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-700 hover:text-primary-600">À propos</a>
+                    <a href="#menu" class="text-gray-700 hover:text-primary-600">Menu</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-primary-600">Tarifs</a>
+                    <a href="#delivery" class="text-gray-700 hover:text-primary-600">Livraison</a>
+                    <a href="#faq" class="text-gray-700 hover:text-primary-600">FAQ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-50 to-slate-50 py-16 md:py-24">
+<div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Des repas scolaires sains et équilibrés</h1>
+                    <p class="text-lg text-gray-700 mb-6">Service de cantine pour écoles maternelles et primaires. Repas nutritifs, préparés avec soin et livrés à temps.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#pricing" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300 text-center">
+Inscrivez-vous maintenant
+                        </a>
+                        <a href="#menu" class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium py-3 px-6 rounded-lg transition duration-300 text-center">
+Voir le menu
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                    <img src="https://huggingface.co/spaces/imad1979/panier-de-midi-healthy-school-meals/resolve/main/images/menu-vegetarien-cantine_shutterstock_1349066396.jpg.webp" alt="Plat équilibré avec dessert pour enfants" class="rounded-lg shadow-xl w-full max-w-md">
+<div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i data-feather="clock" class="text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Livraison entre 12h-13h</p>
+                                    <p class="text-sm text-gray-500">Pendant la pause scolaire</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Pourquoi choisir Panier de Midi?</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Notre engagement envers la qualité, la sécurité alimentaire et le développement des enfants</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg text-center">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="heart" class="text-blue-600 text-2xl"></i>
+</div>
+                    <h3 class="text-xl font-semibold mb-3">Nutrition équilibrée</h3>
+                    <p class="text-gray-600">Repas conçus par des nutritionnistes pour favoriser la croissance et le développement des enfants.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg text-center">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="shield" class="text-blue-600 text-2xl"></i>
+</div>
+                    <h3 class="text-xl font-semibold mb-3">Sécurité alimentaire</h3>
+                    <p class="text-gray-600">Respect strict des normes ONSSA et maintien de la chaîne du froid pour une sécurité maximale.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg text-center">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="truck" class="text-blue-600 text-2xl"></i>
+</div>
+                    <h3 class="text-xl font-semibold mb-3">Livraison ponctuelle</h3>
+                    <p class="text-gray-600">Service fiable avec livraison entre 12h et 13h pour correspondre parfaitement aux pauses déjeuner.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Weekly Menu Section -->
+    <section id="menu" class="py-16 bg-slate-50">
+<div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Menu Hebdomadaire</h2>
+                <p class="text-lg text-gray-600">Découvrez nos plats équilibrés et variés pour toute la semaine</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold">Exemple</h3>
+                    <div class="flex items-center space-x-2">
+                            <span class="text-sm bg-emerald-100 text-emerald-800 px-2 py-1 rounded-full">Option classique</span>
+                            <span class="text-sm bg-violet-100 text-violet-800 px-2 py-1 rounded-full">Option végétarienne</span>
+</div>
+                </div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <!-- Monday -->
+                    <div class="menu-card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-700 mb-2">Lundi</h4>
+<div class="mb-3">
+                            <p class="font-medium">Plat principal:</p>
+                            <p>Poulet rôti aux herbes</p>
+                            <p class="text-sm text-gray-500 mt-1">(Option: Quiche aux légumes)</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="font-medium">Accompagnement:</p>
+                            <p>Riz basmati et haricots verts</p>
+                        </div>
+                        <div>
+                            <p class="font-medium">Dessert:</p>
+                            <p>Compote de pommes maison</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tuesday -->
+                    <div class="menu-card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-700 mb-2">Mardi</h4>
+<div class="mb-3">
+                            <p class="font-medium">Plat principal:</p>
+                            <p>Lasagnes à la bolognaise</p>
+                            <p class="text-sm text-gray-500 mt-1">(Option: Lasagnes végétariennes)</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="font-medium">Accompagnement:</p>
+                            <p>Salade verte</p>
+                        </div>
+                        <div>
+                            <p class="font-medium">Dessert:</p>
+                            <p>Yaourt nature</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Wednesday -->
+                    <div class="menu-card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-700 mb-2">Mercredi</h4>
+<div class="mb-3">
+                            <p class="font-medium">Plat principal:</p>
+                            <p>Filet de poisson grillé</p>
+                            <p class="text-sm text-gray-500 mt-1">(Option: Omelette aux champignons)</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="font-medium">Accompagnement:</p>
+                            <p>Purée de pommes de terre</p>
+                        </div>
+                        <div>
+                            <p class="font-medium">Dessert:</p>
+                            <p>Fruit de saison</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Thursday -->
+                    <div class="menu-card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-700 mb-2">Jeudi</h4>
+<div class="mb-3">
+                            <p class="font-medium">Plat principal:</p>
+                            <p>Tajine de veau aux pruneaux</p>
+                            <p class="text-sm text-gray-500 mt-1">(Option: Tajine végétarien)</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="font-medium">Accompagnement:</p>
+                            <p>Semoule fine</p>
+                        </div>
+                        <div>
+                            <p class="font-medium">Dessert:</p>
+                            <p>Salade d'oranges à la cannelle</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Friday - Couscous -->
+                    <div class="menu-card bg-white border border-gray-200 rounded-lg p-4 relative">
+                        <span class="absolute top-2 right-2 bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full">Spécialité</span>
+<h4 class="font-semibold text-blue-700 mb-2">Vendredi</h4>
+<div class="mb-3">
+                            <p class="font-medium">Plat principal:</p>
+                            <p>Couscous traditionnel</p>
+                            <p class="text-sm text-gray-500 mt-1">(Option: Couscous aux légumes)</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="font-medium">Accompagnement:</p>
+                            <p>Légumes de saison</p>
+                        </div>
+                        <div>
+                            <p class="font-medium">Dessert:</p>
+                            <p>Pâtisserie marocaine</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+<span>Télécharger le menu complet (PDF)</span>
+                    <i data-feather="download" class="ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tarifs et Abonnements</h2>
+                <p class="text-lg text-gray-600">Des prix avantageux pour les familles avec plusieurs enfants</p>
+            </div>
+            
+            <div class="flex justify-center mb-6">
+                <div class="bg-gray-100 rounded-full p-1 flex">
+                    <button class="px-4 py-2 rounded-full bg-white shadow text-primary-600 font-medium">Mensuel</button>
+                    <button class="px-4 py-2 rounded-full text-gray-500">Trimestriel</button>
+                    <button class="px-4 py-2 rounded-full text-gray-500">Annuel</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- 1 Child -->
+                <div class="border border-gray-200 rounded-xl p-6 text-center">
+                    <h3 class="text-xl font-semibold mb-4">1 Enfant</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-blue-600">25</span>
+<span class="text-gray-600 relative" title="Monnaie: Maroc Dirham (MAD)">
+                            MAD/jour
+                            <i data-feather="info" class="h-4 w-4 inline-block ml-1 text-gray-400"></i>
+                        </span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Repas complet équilibré</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Option végétarienne</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Gestion des allergies</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+S'inscrire
+                    </button>
+                </div>
+                
+                <!-- 2 Children -->
+                <div class="border-2 border-blue-600 rounded-xl p-6 text-center relative transform scale-105 shadow-lg">
+                    <span class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white text-sm px-3 py-1 rounded-full">Économique</span>
+                    <h3 class="text-xl font-semibold mb-4">2 Enfants</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-blue-600">45</span>
+<span class="text-gray-600 relative" title="Monnaie: Maroc Dirham (MAD)">
+                            MAD/jour
+                            <i data-feather="info" class="h-4 w-4 inline-block ml-1 text-gray-400"></i>
+                        </span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Repas complet équilibré</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Option végétarienne</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Gestion des allergies</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>10% de réduction</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+S'inscrire
+                    </button>
+                </div>
+                
+                <!-- 3 Children -->
+                <div class="border border-gray-200 rounded-xl p-6 text-center">
+                    <h3 class="text-xl font-semibold mb-4">3 Enfants</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-blue-600">60</span>
+<span class="text-gray-600 relative" title="Monnaie: Maroc Dirham (MAD)">
+                            MAD/jour
+                            <i data-feather="info" class="h-4 w-4 inline-block ml-1 text-gray-400"></i>
+                        </span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Repas complet équilibré</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Option végétarienne</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>Gestion des allergies</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="check" class="text-green-500 mr-2"></i>
+                            <span>20% de réduction</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+                        S'inscrire
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section id="delivery" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Livraison et Horaires</h2>
+                    <p class="text-lg text-gray-600 mb-6">Nous livrons tous les jours scolaires entre 12h et 13h, en parfaite synchronisation avec les pauses déjeuner des écoles.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 flex-shrink-0">
+                            <i data-feather="truck" class="text-blue-600"></i>
+</div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Chaîne du froid garantie</h3>
+                                <p class="text-gray-600">Nos véhicules sont équipés pour maintenir la température idéale des repas jusqu'à la livraison.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 flex-shrink-0">
+                            <i data-feather="clock" class="text-blue-600"></i>
+</div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Ponctualité</h3>
+                                <p class="text-gray-600">Nous respectons scrupuleusement les horaires pour que les enfants puissent manger à l'heure.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-2 rounded-full mr-4 flex-shrink-0">
+                            <i data-feather="package" class="text-blue-600"></i>
+</div>
+                        <div>
+                            <h3 class="font-semibold mb-1">Emballage pratique</h3>
+                            <p class="text-gray-600">Nos repas sont servis dans des plateaux à 2 compartiments en plastique alimentaire, pratiques et adaptés aux enfants.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 flex-shrink-0">
+                            <i data-feather="shield" class="text-blue-600"></i>
+</div>
+                        <div>
+                            <h3 class="font-semibold mb-1">Protocols sanitaires</h3>
+                            <p class="text-gray-600">Toutes nos procédures respectent les normes ONSSA et les mesures d'hygiène les plus strictes.</p>
+                        </div>
+                    </div>
+</div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="bg-white p-6 rounded-lg shadow-md max-w-md w-full">
+                        <h3 class="text-xl font-semibold mb-4">Zone de livraison</h3>
+                        <p class="text-gray-600 mb-4">nous desservons uniquement les écoles suivantes</p>
+<div class="mb-4">
+                            <label for="school-select" class="block text-gray-700 font-medium mb-2">Sélectionnez votre école:</p>
+                            <select id="school-select" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                <option value="">Choisissez votre école</option>
+                                <option value="aurore">L'Aurore de Barbarie</option>
+                                <option value="moujamaa">Moujamaa Al Maarifa</option>
+                                <option value="source">La Source</option>
+                                <option value="saphir">Saphir</option>
+                                <option value="nabigha">Nabigha Dobiani</option>
+                                <option value="bassam">Institut Al Bassam</option>
+                                <option value="ferdaouss">Ferdaouss</option>
+                                <option value="sanabil">Sanabil El Maarifa</option>
+                                <option value="manbaa">El Manbaa</option>
+                                <option value="razi">Ar-razi</option>
+                                <option value="hamama">Al Hamama Al Baidae</option>
+                            </select>
+                        </div>
+                        
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <h4 class="font-medium mb-2">Écoles partenaires à Tétouan:</h4>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>L'Aurore de Barbarie</li>
+                                <li>Moujamaa Al Maarifa</li>
+                                <li>La Source</li>
+                                <li>Saphir</li>
+                                <li>Nabigha Dobiani</li>
+                                <li>Institut Al Bassam</li>
+                                <li>Ferdaouss</li>
+                                <li>Sanabil El Maarifa</li>
+                                <li>El Manbaa</li>
+                                <li>Ar-razi</li>
+                                <li>Al Hamama Al Baidae</li>
+                            </ul>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">Votre école n'est pas listée? <a href="#contact" class="text-primary-600 hover:underline">Contactez-nous</a> pour discuter d'un partenariat.</p>
+                    </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Questions Fréquentes</h2>
+                <p class="text-lg text-gray-600">Tout ce que vous devez savoir sur notre service</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-900">
+                        <span>Comment gérez-vous les allergies alimentaires?</span>
+                        <i data-feather="chevron-down" class="h-5 w-5 text-gray-500"></i>
+                    </button>
+                    <div class="mt-2 text-gray-600">
+                        <p>Nous prenons les allergies très au sérieux. Chaque repas est préparé avec une attention particulière aux allergènes courants. Vous pouvez nous informer des allergies de votre enfant lors de l'inscription, et nous adapterons ses repas en conséquence.</p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-900">
+                        <span>Quelles sont vos certifications de sécurité alimentaire?</span>
+                        <i data-feather="chevron-down" class="h-5 w-5 text-gray-500"></i>
+                    </button>
+                    <div class="mt-2 text-gray-600">
+                        <p>En tant que société titulaire du statut de traiteur d'entreprise, nous nous engageons à respecter scrupuleusement les directives ONSSA pour le sourcing de nos matières premières, afin que nos produits finaux soient entièrement traçables et conformes aux contrôles qualité et aux normes strictes requises par l'excellence de notre prestation.</p>
+</div>
+                </div>
+                
+                <div class="border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-900">
+                        <span>Comment puis-je modifier ou annuler une commande?</span>
+                        <i data-feather="chevron-down" class="h-5 w-5 text-gray-500"></i>
+                    </button>
+                    <div class="mt-2 text-gray-600">
+                        <p><strong>Modification de commande:</strong> possible jusqu'à 48 heures avant la prestation via l'espace client en ligne ou via WhatsApp.<br>
+                        <strong>Paiement:</strong> effectué à l'avance par mensualité.<br>
+                        <strong>Annulations/absences:</strong> lorsque l'enfant est absent ou que la prestation est annulée dans le cadre du mois en cours, les frais restent à la charge du client. Aucune note de crédit ne sera émise pour le mois suivant sauf cas exceptionnel à l'appréciation de la direction</p>
+</div>
+                </div>
+                
+                <div class="border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-900">
+                        <span>Quels modes de paiement acceptez-vous?</span>
+                        <i data-feather="chevron-down" class="h-5 w-5 text-gray-500"></i>
+                    </button>
+                    <div class="mt-2 text-gray-600">
+                        <p>Nous acceptons les paiements par carte Visa/Mastercard via notre plateforme sécurisée (conforme PCI DSS), ainsi que les virements bancaires. Tous les paiements sont effectués en MAD (Dirham marocain).</p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-900">
+                        <span>Proposez-vous des options végétariennes ou spéciales?</span>
+                        <i data-feather="chevron-down" class="h-5 w-5 text-gray-500"></i>
+                    </button>
+                    <div class="mt-2 text-gray-600">
+                        <p>Oui, nous proposons une option végétarienne quotidienne ainsi que des adaptations pour régimes spécifiques (sans gluten, sans lactose, etc.). Merci de nous informer à l'avance de ces besoins particuliers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-blue-50">
+<div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:flex-shrink-0 md:w-1/2 bg-blue-600 p-8 text-white">
+<h2 class="text-2xl font-bold mb-4">Contactez-nous</h2>
+                        <p class="mb-6">Nous sommes à votre disposition pour répondre à toutes vos questions.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i data-feather="phone" class="mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Téléphone</p>
+                                <p>+212 531 146 239</p>
+                        </div>
+<div class="flex items-start">
+                                <i data-feather="mail" class="mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Email</p>
+                                    <p>contact@khalij.tamuda.com</p>
+</div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="map-pin" class="mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Adresse</p>
+                                    <p>Avenue des FAR, Résidence Soundouss 3, 93000, Tetouan</p>
+                                </div>
+                            </div>
+</div>
+                    </div>
+                    
+                    <div class="p-8 md:w-1/2">
+                        <form>
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Nom complet</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+                            </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i data-feather="package" class="mr-2"></i>
+                        Panier de Midi
+                    </h3>
+                    <p class="text-gray-400 mb-4">Service de cantine scolaire pour écoles maternelles et primaires.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white">À propos</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-white">Menu</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white">Tarifs</a></li>
+                        <li><a href="#delivery" class="text-gray-400 hover:text-white">Livraison</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Mentions légales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Certifications</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i data-feather="phone" class="mr-2 h-4 w-4"></i>
+                            <span class="text-gray-400">+212 531 146 239</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="mail" class="mr-2 h-4 w-4"></i>
+                            <span class="text-gray-400">contact@khalij.tamuda.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="map-pin" class="mr-2 h-4 w-4"></i>
+                            <span class="text-gray-400">Avenue des FAR, Résidence Soundouss 3, 93000, Tetouan</span>
+                        </li>
+</ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Panier de Midi. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- WhatsApp Widget -->
+    <div class="whatsapp-widget">
+        <a href="https://wa.me/212666072426?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20service%20Panier%20de%20Midi" target="_blank" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg flex items-center justify-center transition duration-300">
+            <i data-feather="message-circle" class="h-6 w-6"></i>
+        </a>
+    </div>
+<script>
+        feather.replace();
+        
+        // Simple FAQ toggle functionality
+        document.querySelectorAll('#faq button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                if (content.style.display === 'block') {
+                    content.style.display = 'none';
+                    icon.setAttribute('data-feather', 'chevron-down');
+                } else {
+                    content.style.display = 'block';
+                    icon.setAttribute('data-feather', 'chevron-up');
+                }
+                feather.replace();
+            });
+        });
+        
+        // Mobile menu toggle (simplified version)
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            alert("Menu mobile serait implémenté ici avec une navigation complète");
+        });
+    </script>
+</body>
+</html>
